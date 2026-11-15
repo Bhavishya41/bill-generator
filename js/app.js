@@ -258,21 +258,31 @@
   window.generatePDF = () => generatePDF(state, validateForm, showToast, updateLivePreview);
   window.printBill = () => printBill(validateForm);
 
-  // Initialize Application on DOM Ready
-  document.addEventListener("DOMContentLoaded", () => {
-    // Populate initial inputs
-    document.getElementById("restaurantName").value = state.restaurantName;
-    document.getElementById("restaurantAddress").value = state.restaurantAddress;
-    document.getElementById("cin").value = state.cin;
-    document.getElementById("customerName").value = state.customerName;
-    document.getElementById("tableNo").value = state.tableNo;
-    document.getElementById("invoiceId").value = state.invoiceId;
-    document.getElementById("billDate").value = state.billDate;
-    document.getElementById("billTime").value = state.billTime;
-    document.getElementById("taxRate").value = state.taxRate;
-    document.getElementById("downloadFileName").value = state.downloadFileName;
+  // Initialize Application (Runs on DOMContentLoaded or immediately if already interactive)
+  function init() {
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.value = val;
+    };
+
+    setVal("restaurantName", state.restaurantName);
+    setVal("restaurantAddress", state.restaurantAddress);
+    setVal("cin", state.cin);
+    setVal("customerName", state.customerName);
+    setVal("tableNo", state.tableNo);
+    setVal("invoiceId", state.invoiceId);
+    setVal("billDate", state.billDate);
+    setVal("billTime", state.billTime);
+    setVal("taxRate", state.taxRate);
+    setVal("downloadFileName", state.downloadFileName);
 
     renderItemsTable();
     updateLivePreview();
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

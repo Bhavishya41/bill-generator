@@ -1,0 +1,302 @@
+/**
+ * Grocery & Super Store Bill State Orchestrator & Event Controller
+ * Reverse-engineered from portal.billgenerator.in/grocery-bill
+ */
+
+(() => {
+  const {
+    DEFAULT_STATE,
+    generateInvoiceId,
+    generateFssaiNo,
+    generatePhoneNo,
+    generateTransId,
+    getTodayDate,
+    getCurrentTime,
+    DEFAULT_GROCERY_ITEMS
+  } = window.GroceryConfig;
+
+  const { getCurrencySymbol, calculateTotals } = window.GroceryCalculator;
+
+  const {
+    renderTemplate1,
+    renderTemplate2,
+    renderTemplate3
+  } = window.GroceryTemplates;
+
+  const { generatePDF, printBill } = window.BillPDF;
+
+  // Reactive State
+  const state = {
+    ...DEFAULT_STATE,
+    items: JSON.parse(JSON.stringify(DEFAULT_GROCERY_ITEMS || (DEFAULT_STATE && DEFAULT_STATE.items) || []))
+  };
+
+  // Live Preview Renderer
+  function updateLivePreview() {
+    const previewContainer = document.getElementById("receipt-preview");
+    if (!previewContainer) return;
+
+    const totals = calculateTotals(state);
+    const symbol = getCurrencySymbol(state.currency);
+
+    let html = "";
+    switch (state.selectedTemplate) {
+      case "template1":
+        html = renderTemplate1(state, totals, symbol);
+        break;
+      case "template2":
+        html = renderTemplate2(state, totals, symbol);
+        break;
+      case "template3":
+      default:
+        html = renderTemplate3(state, totals, symbol);
+        break;
+    }
+
+    previewContainer.innerHTML = html;
+  }
+
+  // Render Items Table (only executed on add, delete, reset, or bulk-presets)
+  function renderItemsTable() {
+    const tbody = document.getElementById("items-tbody");
+    if (!tbody) return;
+
+    const symbol = getCurrencySymbol(state.currency);
+
+    tbody.innerHTML = state.items.map((item, index) => `
+      <tr>
+        <td>
+          <textarea rows="2" placeholder="Item description (e.g. Lay's Chips, Amul Butter)" oninput="updateItem(${index}, 'description', this.value)">${item.description}</textarea>
+        </td>
+        <td style="width: 120px;">
+          <input type="number" min="0" step="any" placeholder="0" value="${item.itemPrice || ''}" oninput="updateItem(${index}, 'itemPrice', parseFloat(this.value) || 0)" />
+        </td>
+        <td style="width: 90px;">
+          <input type="number" min="1" step="1" placeholder="1" value="${item.quantity || ''}" oninput="updateItem(${index}, 'quantity', parseInt(this.value, 10) || 0)" />
+        </td>
+        <td style="width: 120px;">
+          <input type="text" id="item-total-${index}" disabled value="${symbol} ${(item.total || 0).toFixed(0)}" style="background: #f1f5f9; font-weight: 600;" />
+        </td>
+        <td style="width: 80px; text-align: center;">
+          <div style="display: flex; gap: 6px; justify-content: center;">
+            <button type="button" class="btn-icon" title="Add item below" onclick="addItem(${index})">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            ${state.items.length > 1 ? `
+              <button type="button" class="btn-icon destructive" title="Delete item" onclick="deleteItem(${index})">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              </button>
+            ` : ''}
+          </div>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  // Item Operations
+  window.addItem = (index = -1) => {
+    const newItem = { description: "", itemPrice: 0, quantity: 1, total: 0 };
+    if (index === -1 || index === state.items.length - 1) {
+      state.items.push(newItem);
+    } else {
+      state.items.splice(index + 1, 0, newItem);
+    }
+    renderItemsTable();
+    updateLivePreview();
+  };
+
+  window.deleteItem = (index) => {
+    if (state.items.length <= 1) return;
+    state.items.splice(index, 1);
+    renderItemsTable();
+    updateLivePreview();
+  };
+
+  // Continuous typing handler: updates state and row total DOM without re-rendering inputs!
+  window.updateItem = (index, field, value) => {
+    if (!state.items[index]) return;
+    state.items[index][field] = value;
+    if (field === "quantity" || field === "itemPrice") {
+      state.items[index].total = (Number(state.items[index].quantity) || 0) * (Number(state.items[index].itemPrice) || 0);
+      const symbol = getCurrencySymbol(state.currency);
+      const totalEl = document.getElementById(`item-total-${index}`);
+      if (totalEl) {
+        totalEl.value = `${symbol} ${(state.items[index].total || 0).toFixed(0)}`;
+      }
+    }
+    updateLivePreview();
+  };
+
+  // Quick preset adder (allows 1-click addition of requested grocery products)
+  window.addQuickItem = (desc, price, qty) => {
+    state.items.push({
+      description: desc,
+      itemPrice: price,
+      quantity: qty,
+      total: price * qty
+    });
+    renderItemsTable();
+    updateLivePreview();
+    showToast(`Added ${desc}`);
+  };
+
+  // Form Field Updaters
+  window.updateField = (field, value) => {
+    state[field] = value;
+    if (field === "currency") {
+      const symbol = getCurrencySymbol(state.currency);
+      state.items.forEach((item, idx) => {
+        const totalEl = document.getElementById(`item-total-${idx}`);
+        if (totalEl) {
+          totalEl.value = `${symbol} ${(item.total || 0).toFixed(0)}`;
+        }
+      });
+    }
+    updateLivePreview();
+  };
+
+  window.selectTemplate = (templateId) => {
+    state.selectedTemplate = templateId;
+    const num = templateId.replace("template", "");
+    state.downloadFileName = `Mart Bill Template ${num}`;
+    document.getElementById("downloadFileName").value = state.downloadFileName;
+
+    document.querySelectorAll(".template-card").forEach(el => {
+      el.classList.toggle("active", el.dataset.template === templateId);
+    });
+
+    updateLivePreview();
+  };
+
+  window.toggleCrambled = (value) => {
+    state.crambled = (value === "crambled");
+    updateLivePreview();
+  };
+
+  window.handleLogoUpload = (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      state.logoUrl = e.target.result;
+      document.getElementById("logo-preview-img").src = state.logoUrl;
+      document.getElementById("logo-preview-wrap").style.display = "block";
+      updateLivePreview();
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.clearLogo = () => {
+    state.logoUrl = "";
+    document.getElementById("logo-file").value = "";
+    document.getElementById("logo-preview-wrap").style.display = "none";
+    updateLivePreview();
+  };
+
+  // Reset / Clear Form
+  window.clearForm = () => {
+    state.martName = "";
+    state.martAddress = "";
+    state.phoneNo = generatePhoneNo();
+    state.cin = "";
+    state.fssaiNo = generateFssaiNo();
+    state.customerName = "";
+    state.invoiceId = generateInvoiceId();
+    state.transId = generateTransId();
+    state.billDate = getTodayDate();
+    state.billTime = getCurrentTime();
+    state.crambled = false;
+    state.logoUrl = "";
+    state.logoAuthorized = false;
+    state.items = [{ description: "", itemPrice: 0, quantity: 1, total: 0 }];
+
+    // Sync Form Inputs
+    document.getElementById("martName").value = "";
+    document.getElementById("martAddress").value = "";
+    document.getElementById("phoneNo").value = state.phoneNo;
+    document.getElementById("cin").value = "";
+    document.getElementById("fssaiNo").value = state.fssaiNo;
+    document.getElementById("customerName").value = "";
+    document.getElementById("invoiceId").value = state.invoiceId;
+    document.getElementById("billDate").value = state.billDate;
+    document.getElementById("billTime").value = state.billTime;
+    document.getElementById("crambled").value = "normal";
+    document.getElementById("logo-auth-check").checked = false;
+    clearLogo();
+
+    renderItemsTable();
+    updateLivePreview();
+    showToast("Form cleared to defaults");
+  };
+
+  // Validation
+  function validateForm() {
+    if (!state.martName.trim()) {
+      showToast("Please enter supermarket / mart name", true);
+      document.getElementById("martName").focus();
+      return false;
+    }
+    if (!state.martAddress.trim()) {
+      showToast("Please enter mart address", true);
+      document.getElementById("martAddress").focus();
+      return false;
+    }
+    if (state.logoUrl && !state.logoAuthorized) {
+      showToast("Please authorize the use of the uploaded logo", true);
+      document.getElementById("logo-auth-check").focus();
+      return false;
+    }
+    const hasValidItem = state.items.some(item => item.description.trim() && item.total > 0);
+    if (!hasValidItem) {
+      showToast("Please add at least one item with description and price", true);
+      return false;
+    }
+    return true;
+  }
+
+  // Toast Notification Helper
+  function showToast(msg, isError = false) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.style.background = isError ? "#ef4444" : "#0f172a";
+    toast.innerHTML = `<span>${msg}</span>`;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+
+  // PDF & Print Triggers
+  window.generatePDF = () => generatePDF(state, validateForm, showToast, updateLivePreview);
+  window.printBill = () => printBill(validateForm);
+
+  // Initialize Application (Runs on DOMContentLoaded or immediately if already interactive)
+  function init() {
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.value = val;
+    };
+
+    setVal("martName", state.martName);
+    setVal("martAddress", state.martAddress);
+    setVal("phoneNo", state.phoneNo);
+    setVal("cin", state.cin);
+    setVal("fssaiNo", state.fssaiNo);
+    setVal("customerName", state.customerName);
+    setVal("invoiceId", state.invoiceId);
+    setVal("billDate", state.billDate);
+    setVal("billTime", state.billTime);
+    setVal("taxRate", state.taxRate);
+    setVal("downloadFileName", state.downloadFileName);
+
+    renderItemsTable();
+    updateLivePreview();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

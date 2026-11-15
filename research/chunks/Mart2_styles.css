@@ -1,0 +1,135 @@
+
+
+
+
+.bills100-widget *[data-v-4239455c] {
+  box-sizing: border-box;
+}
+
+.bills100-widget .mb2-outer[data-v-4239455c] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: visible;
+  text-align: center;
+}
+
+.bills100-widget .table-bordered td[data-v-4239455c], .bills100-widget .table-bordered th[data-v-4239455c] {
+  border: 1px solid #ddd;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  padding: 10px;
+  word-break: break-all;
+}
+
+.bills100-widget[data-v-4239455c] {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.bills100-widget .h4-14 h4[data-v-4239455c] {
+  font-size: 12px;
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+.bills100-widget pre[data-v-4239455c], .bills100-widget p[data-v-4239455c] {
+
+  padding: 0;
+  margin: 0;
+}
+
+.bills100-widget table[data-v-4239455c] {
+  font-family: arial, sans-serif;
+  width: 100%;
+  border-collapse: collapse;
+  padding: 1px;
+}
+
+.bills100-widget .hm-p p[data-v-4239455c] {
+  text-align: left;
+  padding: 1px;
+  padding: 5px 4px;
+}
+
+.bills100-widget td[data-v-4239455c], .bills100-widget th[data-v-4239455c] {
+  text-align: left;
+  padding: 12px 8px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.bills100-widget .table-b td[data-v-4239455c], .bills100-widget .table-b th[data-v-4239455c] {
+  border: 1px solid #ddd;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bills100-widget .hm-p td[data-v-4239455c], .bills100-widget .hm-p th[data-v-4239455c] {
+  padding: 3px 0px;
+}
+
+.bills100-widget .cropped img[data-v-4239455c] {
+  width: 400px;
+  margin: 8px 0px 0px 80px;
+}
+
+.bills100-widget .main-pd-wrapper[data-v-4239455c] {
+  box-shadow: 0 0 10px #ddd;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  width: 100%;
+  max-width: 450px;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.bills100-widget .table-bordered td[data-v-4239455c], .bills100-widget .table-bordered th[data-v-4239455c] {
+  border: 1px solid #ddd;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.bills100-widget .invoice-items[data-v-4239455c] {
+  font-size: 14px;
+  border-top: 1px dashed #ddd;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bills100-widget .invoice-items td[data-v-4239455c] {
+  padding: 16px 8px;
+}
+
+.bills100-widget .brand[data-v-4239455c]{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-align: center;
+  line-height: 1.5;
+  font-size: 14px;
+  color: #4a4a4a;
+  flex-direction: column;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.bills100-widget .mb2-outer .main-pd-wrapper[data-v-4239455c] { box-shadow: none !important; border-radius: 0 !important;
+}

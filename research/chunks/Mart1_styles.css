@@ -1,0 +1,89 @@
+
+
+
+.bills100-widget .brand[data-v-422b2ddb]{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.bills100-widget .wrapper[data-v-422b2ddb] {
+  font-family: 'Space Mono', monospace;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  text-align: center;
+  display: flex;
+  font-size: 18px;
+}
+
+.bills100-widget .bill[data-v-422b2ddb] {
+  width: 450px;
+  box-shadow: 0 0 3px #aaa;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.bills100-widget .flex[data-v-422b2ddb] {
+  display: flex;
+}
+
+.bills100-widget .justify-between[data-v-422b2ddb] {
+  justify-content: space-between;
+}
+
+.bills100-widget .table[data-v-422b2ddb] {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.bills100-widget .table .header[data-v-422b2ddb] {
+  border-top: 2px dashed #000;
+  border-bottom: 2px dashed #000;
+  -webkit-print-color-adjust: exact;
+}
+
+.bills100-widget .table[data-v-422b2ddb] {
+  text-align: left;
+}
+
+.bills100-widget .table .total td[data-v-422b2ddb]:first-of-type {
+  border-top: none;
+  border-bottom: none;
+}
+
+.bills100-widget .table .total td[data-v-422b2ddb] {
+  border-top: 2px dashed #000;
+  border-bottom: 2px dashed #000;
+  -webkit-print-color-adjust: exact;
+}
+
+.bills100-widget .table .net-amount td[data-v-422b2ddb]:first-of-type {
+  border-top: none;
+}
+
+.bills100-widget .table .net-amount td[data-v-422b2ddb] {
+  border-top: 2px dashed #000;
+  -webkit-print-color-adjust: exact;
+}
+
+.bills100-widget .table .net-amount[data-v-422b2ddb] {
+  border-bottom: 2px dashed #000;
+  -webkit-print-color-adjust: exact;
+}
+
+.bills100-widget .hidden-print[data-v-422b2ddb], .bills100-widget .hidden-print *[data-v-422b2ddb] {
+    display: none !important;
+}
+
+
+  /* Do not set width here — !important would override inline measured width and breaks tight PDF width */
+.bills100-widget .wrapper.mart-bill-p1[data-v-422b2ddb] {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.bills100-widget .mart-bill-p1 .bill[data-v-422b2ddb] {
+    box-shadow: none !important;
+}

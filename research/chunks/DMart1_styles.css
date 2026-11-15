@@ -1,0 +1,551 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---- shell: exact same 3-level structure as Ecom/DailyHelper ---- */
+.bills100-widget .wrapper[data-v-0fcc5607] {
+  display: flex;
+  justify-content: center;
+}
+
+.bills100-widget .back_color[data-v-0fcc5607] {
+  background-color: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  width: 100%;
+}
+
+
+/* cap the roll at 302px (80 mm at 96 dpi) before JS measures */
+.bills100-widget .dm-bill-p1 .dm__roll[data-v-0fcc5607] {
+  max-width: 302px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bills100-widget .dm__roll[data-v-0fcc5607] {
+  font-family: 'Consolas', 'Courier New', Courier, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #111;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  padding: 10px 12px 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+  display: block;
+  margin: 0 auto;
+}
+
+.bills100-widget .dm__roll *[data-v-0fcc5607] { box-sizing: border-box;
+}
+
+
+/* ---- logo ---- */
+.bills100-widget .dm__logo-block[data-v-0fcc5607] {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.bills100-widget .dm__logo-img[data-v-0fcc5607] {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 40px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* ---- typography ---- */
+.bills100-widget .dm__center[data-v-0fcc5607] { text-align: center; margin: 2px 0;
+}
+
+.bills100-widget .dm__bold[data-v-0fcc5607]   { font-weight: 700;
+}
+
+.bills100-widget .dm__tiny[data-v-0fcc5607]   { font-size: 10px; line-height: 1.3;
+}
+
+.bills100-widget .dm__title[data-v-0fcc5607]  { margin: 6px 0 4px; letter-spacing: 0.04em;
+}
+
+.bills100-widget .dm__section[data-v-0fcc5607] { margin: 8px 0 4px; font-size: 11px;
+}
+
+.bills100-widget .dm__row[data-v-0fcc5607] {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0;
+  text-align: left;
+}
+
+.bills100-widget .dm__row-val[data-v-0fcc5607] {
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+}
+
+
+/* ---- rules ---- */
+.bills100-widget .dm__rule[data-v-0fcc5607]        { width: 100%; margin: 6px 0; border: none;
+}
+
+.bills100-widget .dm__rule--dash[data-v-0fcc5607]  { border-top: 1px dashed #222;
+}
+
+.bills100-widget .dm__rule--solid[data-v-0fcc5607] { border-top: 1px solid #222; margin-top: 8px;
+}
+
+
+/* ---- items table ---- */
+.bills100-widget .dm__items[data-v-0fcc5607] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  table-layout: fixed;
+}
+
+.bills100-widget .dm__items th[data-v-0fcc5607], .bills100-widget .dm__items td[data-v-0fcc5607] { padding: 2px 3px 4px 0; vertical-align: top;
+}
+
+.bills100-widget .dm__items th[data-v-0fcc5607]  { font-weight: 700; text-align: left; border-bottom: 1px dashed #222;
+}
+
+.bills100-widget .dm__c-hsn[data-v-0fcc5607]  { width: 14%; font-weight: 700;
+}
+
+.bills100-widget .dm__c-part[data-v-0fcc5607] { width: 40%; overflow-wrap: anywhere; word-break: break-word;
+}
+
+.bills100-widget .dm__c-num[data-v-0fcc5607]  { width: 15%; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+.bills100-widget .dm__tax-row td[data-v-0fcc5607]  { padding-top: 6px; padding-bottom: 2px;
+}
+
+.bills100-widget .dm__tax-line[data-v-0fcc5607]    { font-size: 10px; line-height: 1.25;
+}
+
+.bills100-widget .dm__item-row td[data-v-0fcc5607] { padding-bottom: 6px;
+}
+
+
+/* ---- summary ---- */
+.bills100-widget .dm__summary-line[data-v-0fcc5607] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 11px;
+}
+
+.bills100-widget .dm__savings[data-v-0fcc5607] {
+  text-align: center;
+  font-weight: 700;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+
+/* ---- GST table ---- */
+.bills100-widget .dm__gst-head[data-v-0fcc5607] { font-size: 10px; margin: 6px 0 4px;
+}
+
+.bills100-widget .dm__gst[data-v-0fcc5607] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9px;
+  margin: 4px 0 6px;
+}
+
+.bills100-widget .dm__gst th[data-v-0fcc5607], .bills100-widget .dm__gst td[data-v-0fcc5607] { padding: 2px 1px; border-bottom: 1px dashed #ccc; vertical-align: top;
+}
+
+.bills100-widget .dm__gst th[data-v-0fcc5607]  { font-weight: 700; text-align: left;
+}
+
+.bills100-widget .dm__tar[data-v-0fcc5607]     { text-align: right !important; font-variant-numeric: tabular-nums;
+}
+
+.bills100-widget .dm__gst-total td[data-v-0fcc5607] { font-weight: 700; border-bottom: none; padding-top: 4px;
+}
+
+
+/* ---- misc ---- */
+.bills100-widget .dm__multiline[data-v-0fcc5607]   { margin: 4px 0; overflow-wrap: anywhere; word-break: break-word;
+}
+
+.bills100-widget .dm__label-inline[data-v-0fcc5607] { font-weight: 700;
+}
+
+.bills100-widget .dm__pay-amt[data-v-0fcc5607]     { font-weight: 700; margin: 6px 0; font-size: 11px;
+}
+
+.bills100-widget .dm__footer-addr[data-v-0fcc5607] { font-size: 9px; line-height: 1.35; text-align: center; margin: 6px 0 4px; overflow-wrap: anywhere;
+}
+
+.bills100-widget .wrapper.dm-bill-p1[data-v-0fcc5607] {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.bills100-widget .dm-bill-p1 .dm__roll[data-v-0fcc5607] {
+    box-shadow: none !important;
+}
