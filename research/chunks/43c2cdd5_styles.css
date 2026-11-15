@@ -1,0 +1,212 @@
+.bills100-widget .tm_pos_invoice_wrap[data-v-43c2cdd5] {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  width: 400px;
+  padding: 10px;
+  background-color: #fff;
+  position: relative;
+  box-sizing: border-box;
+  height: fit-content;
+  align-self: flex-start;
+}
+
+.bills100-widget .restaurant-bill-2-crumpled-bg[data-v-43c2cdd5] {
+  background: url(../img/img.png) !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+/* Print: do not set overflow/height on .tm_pos_invoice_wrap here — scoped [data-v-*] beats
+   #dynamic-page-style and overflow:visible caused extra print page. */
+@media print {
+.bills100-widget .restaurant-bill-2-crumpled-bg[data-v-43c2cdd5] {
+    background: url(../img/img.png) !important;
+    background-blend-mode: multiply !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+.bills100-widget .tm_pos_company_logo[data-v-43c2cdd5] {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 7px;
+}
+
+.bills100-widget .logo[data-v-43c2cdd5] {
+  width: 80px;
+}
+
+.bills100-widget .tm_pos_company_logo img[data-v-43c2cdd5] {
+  vertical-align: middle;
+  border: 0;
+  max-width: 100%;
+}
+
+.bills100-widget .tm_pos_invoice_top[data-v-43c2cdd5] {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.bills100-widget .tm_pos_invoice_heading[data-v-43c2cdd5] {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.bills100-widget .tm_pos_invoice_heading[data-v-43c2cdd5]:before {
+  content: '';
+  position: absolute;
+  height: 0;
+  width: 100%;
+  left: 0;
+  top: 46%;
+  border-top: 1px dashed #666;
+}
+
+.bills100-widget .tm_pos_invoice_heading span[data-v-43c2cdd5] {
+  display: inline-flex;
+  padding: 0 5px;
+  z-index: 1;
+  font-weight: 500;
+}
+
+.bills100-widget .tm_list.tm_style1[data-v-43c2cdd5] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.bills100-widget .tm_list.tm_style1 li[data-v-43c2cdd5] {
+  display: flex;
+  width: 50%;
+  font-size: 12px;
+  line-height: 1.2em;
+  margin-bottom: 7px;
+}
+
+.bills100-widget .text-right[data-v-43c2cdd5] {
+  text-align: right;
+  justify-content: flex-end;
+}
+
+.bills100-widget .tm_list_title[data-v-43c2cdd5] {
+  color: #111;
+  margin-right: 4px;
+  font-weight: 500;
+}
+
+.bills100-widget .tm_invoice_seperator[data-v-43c2cdd5] {
+  width: 150px;
+  border-top: 1px dashed #666;
+  margin: 9px 0;
+  margin-left: auto;
+}
+
+.bills100-widget .tm_pos_invoice_table[data-v-43c2cdd5] {
+  width: 100%;
+  margin-top: 10px;
+  line-height: 1.3em;
+}
+
+.bills100-widget .tm_pos_invoice_table thead th[data-v-43c2cdd5] {
+  font-weight: 500;
+  color: #111;
+  text-align: left;
+  padding: 8px 3px;
+  border-top: 1px dashed #666;
+  border-bottom: 1px dashed #666;
+}
+
+.bills100-widget .tm_pos_invoice_table td[data-v-43c2cdd5] {
+  padding: 4px;
+}
+
+.bills100-widget .tm_pos_invoice_table tbody tr:first-child td[data-v-43c2cdd5] {
+  padding-top: 10px;
+}
+
+.bills100-widget .tm_pos_invoice_table tbody tr:last-child td[data-v-43c2cdd5] {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #666;
+}
+
+.bills100-widget .tm_pos_invoice_table th[data-v-43c2cdd5]:last-child, .bills100-widget .tm_pos_invoice_table td[data-v-43c2cdd5]:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+
+.bills100-widget .tm_pos_invoice_table th[data-v-43c2cdd5]:first-child, .bills100-widget .tm_pos_invoice_table td[data-v-43c2cdd5]:first-child {
+  padding-left: 0;
+}
+
+.bills100-widget .tm_pos_invoice_table tr[data-v-43c2cdd5] {
+  vertical-align: baseline;
+}
+
+.bills100-widget .tm_bill_list[data-v-43c2cdd5] {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px dashed #666;
+}
+
+.bills100-widget .tm_bill_list_in[data-v-43c2cdd5] {
+  display: flex;
+  text-align: right;
+  justify-content: flex-end;
+  padding: 3px 0;
+}
+
+.bills100-widget .tm_bill_title[data-v-43c2cdd5] {
+  padding-right: 20px;
+}
+
+.bills100-widget .tm_bill_value[data-v-43c2cdd5] {
+  width: 90px;
+}
+
+.bills100-widget .tm_bill_value.tm_bill_focus[data-v-43c2cdd5], .bills100-widget .tm_bill_title.tm_bill_focus[data-v-43c2cdd5] {
+  font-weight: 500;
+  color: #111;
+}
+
+.bills100-widget .tm_pos_invoice_footer[data-v-43c2cdd5] {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.bills100-widget .tm_pos_sample_text[data-v-43c2cdd5] {
+  text-align: center;
+  padding: 0 0 2px;
+  margin: 0;
+  border-bottom: 1px dashed #666;
+  line-height: 1.5em;
+  color: #9c9c9c;
+}
+
+.bills100-widget .crambled-black[data-v-43c2cdd5] {
+  color: #000 !important;
+}
+
+.bills100-widget .tm_pos_company_name[data-v-43c2cdd5] {
+  font-weight: 500;
+  color: #111;
+  font-size: 16px;
+  line-height: 1.4em;
+}
+
+.bills100-widget .tm_pos_company_address[data-v-43c2cdd5] {
+  font-weight: 500;
+  color: #111;
+  font-size: 13px;
+  line-height: 1.4em;
+}

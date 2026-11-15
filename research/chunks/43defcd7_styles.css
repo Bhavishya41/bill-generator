@@ -1,0 +1,166 @@
+.bills100-widget .topLogo[data-v-43defcd7] {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.bills100-widget .logo[data-v-43defcd7] {
+  width: 68px;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+.bills100-widget .bill-content[data-v-43defcd7] {
+  width: 302px;
+  box-sizing: border-box;
+  background: transparent;
+  padding: 10px 10px 8px;
+  box-shadow: none;
+  font-family: "Courier New", monospace;
+  color: #000;
+  letter-spacing: 0.2px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bills100-widget .business-name[data-v-43defcd7] {
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+  margin: 2px 0;
+  text-transform: uppercase;
+}
+
+.bills100-widget .address[data-v-43defcd7] {
+  text-align: center;
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.bills100-widget .meta-center[data-v-43defcd7] {
+  margin: 1px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bills100-widget .divider[data-v-43defcd7] {
+  border-top: 1px dashed #000;
+  margin: 6px 0;
+}
+
+.bills100-widget .divider.compact[data-v-43defcd7] {
+  margin: 2px 0 3px;
+}
+
+.bills100-widget .meta-row[data-v-43defcd7], .bills100-widget .item[data-v-43defcd7], .bills100-widget .summary-row[data-v-43defcd7], .bills100-widget .total-section[data-v-43defcd7], .bills100-widget .paid[data-v-43defcd7] {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  margin: 1px 0;
+  text-transform: uppercase;
+}
+
+.bills100-widget .meta-row[data-v-43defcd7] {
+  font-size: 12px;
+}
+
+.bills100-widget .col-desc[data-v-43defcd7] {
+  flex: 1 1 53%;
+  text-align: left;
+  word-break: break-word;
+}
+
+.bills100-widget .col-qty[data-v-43defcd7] {
+  flex: 0 0 11%;
+  text-align: right;
+}
+
+.bills100-widget .col-rate[data-v-43defcd7] {
+  flex: 0 0 17%;
+  text-align: right;
+}
+
+.bills100-widget .col-amount[data-v-43defcd7] {
+  flex: 0 0 19%;
+  text-align: right;
+}
+
+.bills100-widget .item.header[data-v-43defcd7] {
+  font-weight: 700;
+}
+
+.bills100-widget .summary[data-v-43defcd7] {
+  margin: 4px 0;
+}
+
+.bills100-widget .total-section[data-v-43defcd7] {
+  font-weight: 700;
+  font-size: 17px;
+  margin: 4px 0;
+}
+
+.bills100-widget .rounded[data-v-43defcd7] {
+  justify-content: flex-end;
+  font-size: 12px;
+}
+
+.bills100-widget .tax-footnote[data-v-43defcd7] {
+  margin: 3px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bills100-widget .gst-total[data-v-43defcd7] {
+  margin: 3px 0;
+}
+
+.bills100-widget .paid[data-v-43defcd7] {
+  font-size: 12px;
+  margin: 4px 0 2px;
+  font-weight: 700;
+}
+
+.bills100-widget .thankyou[data-v-43defcd7] {
+  text-align: center;
+  margin: 4px 0 1px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.bills100-widget .receipt-time[data-v-43defcd7] {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bills100-widget .restaurant-bill3-crumpled-bg[data-v-43defcd7] {
+  background: url(../img/img.png) !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+/* Print-specific styles for full page background */
+@media print {
+.bills100-widget[data-v-43defcd7], .bills100-widget[data-v-43defcd7] {
+    height: auto !important;        /* ← don't let body force height */
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.bills100-widget .restaurant-bill3-crumpled-bg[data-v-43defcd7] {
+    background: url(../img/img.png) !important;
+    background-blend-mode: multiply !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}

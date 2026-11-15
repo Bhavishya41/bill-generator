@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Restaurant Bill Generator — Food Bill Format</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <!-- High-precision client-side PDF rendering engines -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand-title">
+      <span style="font-size: 1.5rem;">🍽️</span>
+      <div>
+        <h1>Restaurant Bill Generator</h1>
+        <div style="font-size: 0.8rem; color: #64748b;">Food bills and dining invoices with GST calculations</div>
+      </div>
+      <span class="brand-badge">1:1 Replica</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-secondary" onclick="clearForm()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+        Reset
+      </button>
+      <button type="button" class="btn-secondary" onclick="printBill()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Print
+      </button>
+      <button type="button" id="btn-generate-pdf" class="btn-primary" onclick="generatePDF()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Grid Workspace -->
+  <div class="container">
+
+    <!-- Left Side: Interactive Form -->
+    <div class="form-panel">
+
+      <!-- Template Selector -->
+      <div class="section-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+        Select Bill Template
+      </div>
+      <div class="template-grid">
+        <div class="template-card" data-template="template1" onclick="selectTemplate('template1')">
+          <div class="template-card-icon">📟</div>
+          <div class="template-card-title">Template 1</div>
+          <div class="template-card-desc">Retro Pixel (Press Start 2P)</div>
+        </div>
+        <div class="template-card" data-template="template2" onclick="selectTemplate('template2')">
+          <div class="template-card-icon">🧾</div>
+          <div class="template-card-title">Template 2</div>
+          <div class="template-card-desc">Modern POS Thermal (400px)</div>
+        </div>
+        <div class="template-card" data-template="template3" onclick="selectTemplate('template3')">
+          <div class="template-card-icon">📠</div>
+          <div class="template-card-title">Template 3</div>
+          <div class="template-card-desc">Typewriter Monospace</div>
+        </div>
+        <div class="template-card active" data-template="template4" onclick="selectTemplate('template4')">
+          <div class="template-card-icon">🏷️</div>
+          <div class="template-card-title">Template 4</div>
+          <div class="template-card-desc">Compact 80mm Slip (Default)</div>
+        </div>
+      </div>
+
+      <!-- Bill Style Variant -->
+      <div class="section-title">Bill Style</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="crambled">Variant</label>
+          <select id="crambled" onchange="toggleCrambled(this.value)">
+            <option value="normal">Normal (Clean Paper)</option>
+            <option value="crambled">Crambled (Realistic Crumpled Texture)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Restaurant Details -->
+      <div class="section-title">Restaurant Details</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="restaurantName">Restaurant Name <span class="required">*</span></label>
+          <input type="text" id="restaurantName" placeholder="Enter restaurant name" oninput="updateField('restaurantName', this.value)" />
+        </div>
+        <div class="form-group">
+          <label>GST No</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="cinSelected" value="1" onchange="document.getElementById('cin-wrap').style.display='none'; updateField('cinSelected', '1')" /> None
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="cinSelected" value="2" checked onchange="document.getElementById('cin-wrap').style.display='block'; updateField('cinSelected', '2')" /> GST No
+            </label>
+          </div>
+          <div id="cin-wrap" style="margin-top: 8px;">
+            <input type="text" id="cin" placeholder="Enter GST / CIN (e.g. 29AABCU9603R1ZX)" oninput="updateField('cin', this.value)" />
+          </div>
+        </div>
+        <div class="form-group col-span-2">
+          <label for="restaurantAddress">Restaurant Address <span class="required">*</span></label>
+          <textarea id="restaurantAddress" rows="3" placeholder="Enter restaurant address" oninput="updateField('restaurantAddress', this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Bill Details -->
+      <div class="section-title">Bill Details</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="tableNo">Table No</label>
+          <input type="text" id="tableNo" placeholder="Auto-generated" oninput="updateField('tableNo', this.value)" />
+        </div>
+        <div class="form-group">
+          <label for="invoiceId">Invoice Number</label>
+          <input type="text" id="invoiceId" placeholder="Auto-generated" oninput="updateField('invoiceId', this.value)" />
+        </div>
+        <div class="form-group">
+          <label for="billDate">Bill Date</label>
+          <input type="date" id="billDate" onchange="updateField('billDate', this.value)" />
+        </div>
+        <div class="form-group">
+          <label for="billTime">Bill Time</label>
+          <input type="time" id="billTime" onchange="updateField('billTime', this.value)" />
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Customer Details -->
+      <div class="section-title">Customer Details</div>
+      <div class="form-group">
+        <label for="customerName">Customer Name <span class="required">*</span></label>
+        <input type="text" id="customerName" placeholder="Enter customer name" oninput="updateField('customerName', this.value)" />
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Restaurant Logo -->
+      <div class="section-title">Restaurant Logo</div>
+      <div class="form-group">
+        <input type="file" id="logo-file" accept="image/*" onchange="handleLogoUpload(event)" />
+        <div id="logo-preview-wrap" style="display: none; margin-top: 10px;">
+          <img id="logo-preview-img" src="" alt="logo preview" style="max-height: 50px; border: 1px solid #cbd5e1; padding: 4px; border-radius: 4px;" />
+          <button type="button" class="btn-icon destructive" style="margin-left: 8px;" onclick="clearLogo()" title="Remove logo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div style="margin-top: 8px;">
+          <label class="radio-label" style="font-size: 0.8rem; color: #64748b;">
+            <input type="checkbox" id="logo-auth-check" onchange="state.logoAuthorized = this.checked;" />
+            You must authorize the use of the logo
+          </label>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Order Details -->
+      <div class="section-title">Order Details</div>
+      <div class="items-table-wrap">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th style="text-align: left;">Description</th>
+              <th style="text-align: right; width: 120px;">Item Price</th>
+              <th style="text-align: right; width: 90px;">Quantity</th>
+              <th style="text-align: right; width: 120px;">Total</th>
+              <th style="text-align: center; width: 80px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="items-tbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn-add-item" onclick="addItem()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add Item
+      </button>
+
+      <div class="section-divider"></div>
+
+      <!-- Payment & Other Details -->
+      <div class="section-title">Payment & Other Details</div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="currency">Currency</label>
+          <select id="currency" onchange="updateField('currency', this.value)">
+            <option value="Indian Rupee ::- ₹" selected>Indian Rupee (₹)</option>
+            <option value="US Dollar ::- $">US Dollar ($)</option>
+            <option value="Euro ::- €">Euro (€)</option>
+            <option value="British Pound ::- £">British Pound (£)</option>
+            <option value="Canadian Dollar ::- CAD $">Canadian Dollar (CAD $)</option>
+            <option value="Australian Dollar ::- AUD $">Australian Dollar (AUD $)</option>
+            <option value="UAE Dirham ::- AED">UAE Dirham (AED)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod" onchange="updateField('paymentMethod', this.value)">
+            <option value="Cash" selected>Cash</option>
+            <option value="Online">Online</option>
+            <option value="Card">Card</option>
+            <option value="UPI">UPI</option>
+            <option value="Net Banking">Net Banking</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="taxRate">Tax % (GST)</label>
+          <input type="number" id="taxRate" step="0.5" min="0" placeholder="10" oninput="updateField('taxRate', parseFloat(this.value) || 0)" />
+        </div>
+        <div class="form-group col-span-3">
+          <label for="downloadFileName">Download File Name</label>
+          <input type="text" id="downloadFileName" placeholder="Restaurant Bill Template 4" oninput="updateField('downloadFileName', this.value)" />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Side: Live Sticky Preview -->
+    <div class="preview-panel">
+      <div class="preview-header">
+        <div class="preview-title">Live Preview</div>
+        <div style="font-size: 0.8rem; color: #64748b;">Instant real-time update</div>
+      </div>
+      <div class="preview-stage">
+        <div id="receipt-preview" class="receipt-shadow">
+          <!-- Live rendered receipt goes here -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modular Production Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

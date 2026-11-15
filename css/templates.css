@@ -1,0 +1,561 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   Template 1: Retro Pixel / Dot-Matrix (Press Start 2P) - Scoped: t1
+   ========================================================================== */
+.t1-wrap {
+  width: 400px;
+  background-color: #fff;
+  color: #000;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 9.5px;
+  letter-spacing: -0.7px;
+  line-height: 1.25;
+  font-stretch: extra-condensed;
+  position: relative;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.t1-wrap.crambled-bg {
+  background: url('../assets/images/crumpled-bg.png'), url('crumpled-bg.png') !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.t1-topLogo {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.t1-logo {
+  width: 80px;
+  display: block;
+  margin: 0 auto;
+}
+
+.t1-top {
+  text-align: center;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.t1-table-element {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.t1-table1 {
+  margin-bottom: 10px;
+}
+
+.t1-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.t1-table tr td {
+  padding: 0;
+}
+
+.t1-table th:last-child,
+.t1-table tr td:last-child {
+  text-align: right;
+  padding-right: 2px;
+}
+
+.t1-bottom {
+  margin-top: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   Template 2: Modern POS Thermal Invoice (400px) - Scoped: t2
+   ========================================================================== */
+.t2-wrap {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  width: 400px;
+  padding: 15px 14px;
+  background-color: #fff;
+  color: #111;
+  position: relative;
+  box-sizing: border-box;
+  height: fit-content;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.t2-wrap.crambled-bg {
+  background: url('../assets/images/crumpled-bg.png'), url('crumpled-bg.png') !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.t2-company-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 7px;
+}
+
+.t2-logo {
+  width: 80px;
+  vertical-align: middle;
+  border: 0;
+  max-width: 100%;
+}
+
+.t2-invoice-top {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.t2-company-name {
+  font-weight: 600;
+  color: #111;
+  font-size: 16px;
+  line-height: 1.4em;
+}
+
+.t2-company-address {
+  font-weight: 500;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.4em;
+}
+
+.t2-invoice-heading {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.t2-invoice-heading:before {
+  content: '';
+  position: absolute;
+  height: 0;
+  width: 100%;
+  left: 0;
+  top: 46%;
+  border-top: 1px dashed #666;
+}
+
+.t2-invoice-heading span {
+  display: inline-flex;
+  padding: 0 8px;
+  background-color: #fff;
+  z-index: 1;
+  font-weight: 600;
+}
+
+.t2-wrap.crambled-bg .t2-invoice-heading span {
+  background-color: transparent;
+}
+
+.t2-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.t2-list li {
+  display: flex;
+  width: 50%;
+  font-size: 12px;
+  line-height: 1.3em;
+  margin-bottom: 7px;
+}
+
+.t2-text-right {
+  text-align: right;
+  justify-content: flex-end;
+}
+
+.t2-list-title {
+  color: #111;
+  margin-right: 4px;
+  font-weight: 600;
+}
+
+.t2-list-desc {
+  color: #333;
+}
+
+.t2-invoice-table {
+  width: 100%;
+  margin-top: 10px;
+  line-height: 1.3em;
+  border-collapse: collapse;
+}
+
+.t2-invoice-table thead th {
+  font-weight: 600;
+  color: #111;
+  text-align: left;
+  padding: 8px 3px;
+  border-top: 1px dashed #666;
+  border-bottom: 1px dashed #666;
+  font-size: 12px;
+}
+
+.t2-invoice-table td {
+  padding: 5px 3px;
+  font-size: 12px;
+}
+
+.t2-invoice-table tbody tr:first-child td {
+  padding-top: 10px;
+}
+
+.t2-invoice-table tbody tr:last-child td {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #666;
+}
+
+.t2-invoice-table th:last-child,
+.t2-invoice-table td:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+
+.t2-invoice-table th:first-child,
+.t2-invoice-table td:first-child {
+  padding-left: 0;
+}
+
+.t2-bill-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px dashed #666;
+}
+
+.t2-bill-list-in {
+  display: flex;
+  text-align: right;
+  justify-content: flex-end;
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+.t2-bill-title {
+  padding-right: 20px;
+  color: #333;
+}
+
+.t2-bill-value {
+  width: 120px;
+  color: #111;
+}
+
+.t2-invoice-seperator {
+  width: 180px;
+  border-top: 1px dashed #666;
+  margin: 8px 0;
+  margin-left: auto;
+}
+
+.t2-sample-text {
+  text-align: center;
+  padding: 8px 0 2px;
+  margin: 0;
+  line-height: 1.5em;
+  color: #555;
+  font-size: 11px;
+}
+
+.t2-wrap.crambled-bg .t2-sample-text {
+  color: #000 !important;
+}
+
+
+/* ==========================================================================
+   Template 3: Typewriter Monospace Receipt (360px) - Scoped: t3
+   ========================================================================== */
+.t3-wrap {
+  width: 360px;
+  box-sizing: border-box;
+  background-color: #fff;
+  padding: 15px 15px;
+  height: auto;
+  font-family: "Courier New", Courier, monospace;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.t3-wrap.crambled-bg {
+  background: url('../assets/images/crumpled-bg.png'), url('crumpled-bg.png') !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.t3-topLogo {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.t3-logo {
+  width: 80px;
+  display: block;
+  margin: 0 auto;
+}
+
+.t3-business-name {
+  text-align: center;
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.t3-address {
+  text-align: center;
+  font-size: 11px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.t3-top {
+  text-align: center;
+  font-size: 10px !important;
+  margin-bottom: 5px;
+}
+
+.t3-divider {
+  border-top: 1px dotted #000;
+  margin: 6px 0;
+}
+
+.t3-items {
+  margin: 8px 0;
+}
+
+.t3-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin: 2px 0;
+}
+
+.t3-item.header {
+  font-weight: bold;
+  border-bottom: 1px solid #000;
+  padding-bottom: 2px;
+  margin-bottom: 3px;
+}
+
+.t3-taxitem {
+  font-size: 10px;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.t3-summary {
+  margin: 8px 0;
+}
+
+.t3-total-section {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.t3-paid {
+  font-size: 11px;
+  margin: 6px 0;
+}
+
+.t3-meta {
+  font-size: 10px;
+  margin: 6px 0;
+  line-height: 1.3;
+}
+
+.t3-thankyou {
+  text-align: center;
+  margin: 10px 0 6px 0;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+
+/* ==========================================================================
+   Template 4: Standard 80mm POS Thermal Slip (302px) - Scoped: t4
+   ========================================================================== */
+.t4-wrap {
+  width: 302px;
+  box-sizing: border-box;
+  background-color: #fff;
+  padding: 10px 10px 8px;
+  font-family: "Courier New", Courier, monospace;
+  color: #000;
+  letter-spacing: 0.2px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.t4-wrap.crambled-bg {
+  background: url('../assets/images/crumpled-bg.png'), url('crumpled-bg.png') !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.t4-topLogo {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.t4-logo {
+  width: 68px;
+  max-height: 42px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.t4-business-name {
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+  margin: 2px 0;
+  text-transform: uppercase;
+}
+
+.t4-address {
+  text-align: center;
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.t4-meta-center {
+  margin: 2px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.t4-divider {
+  border-top: 1px dashed #000;
+  margin: 6px 0;
+}
+
+.t4-divider.compact {
+  margin: 2px 0 3px;
+}
+
+.t4-meta-row,
+.t4-item,
+.t4-summary-row,
+.t4-total-section,
+.t4-paid {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  margin: 1px 0;
+  text-transform: uppercase;
+}
+
+.t4-meta-row {
+  font-size: 12px;
+}
+
+.t4-col-desc {
+  flex: 1 1 53%;
+  text-align: left;
+  word-break: break-word;
+}
+
+.t4-col-qty {
+  flex: 0 0 11%;
+  text-align: right;
+}
+
+.t4-col-rate {
+  flex: 0 0 17%;
+  text-align: right;
+}
+
+.t4-col-amount {
+  flex: 0 0 19%;
+  text-align: right;
+}
+
+.t4-item.header {
+  font-weight: 700;
+}
+
+.t4-summary {
+  margin: 4px 0;
+}
+
+.t4-total-section {
+  font-weight: 700;
+  font-size: 17px;
+  margin: 4px 0;
+}
+
+.t4-rounded {
+  justify-content: flex-end;
+  font-size: 12px;
+}
+
+.t4-tax-footnote {
+  margin: 4px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.t4-gst-total {
+  margin: 3px 0;
+}
+
+.t4-paid {
+  font-size: 12px;
+  margin: 4px 0 2px;
+  font-weight: 700;
+}
+
+.t4-thankyou {
+  text-align: center;
+  margin: 6px 0 1px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.t4-receipt-time {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}

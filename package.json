@@ -1,0 +1,21 @@
+{
+  "name": "restaurant-bill-generator",
+  "version": "1.0.0",
+  "description": "Production-grade, zero-dependency 1:1 replica of the restaurant bill generator with real-time preview and 300 DPI continuous-roll PDF export.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "restaurant-bill",
+    "receipt-generator",
+    "pos",
+    "jspdf",
+    "html2canvas",
+    "thermal-printer",
+    "gst-calculator"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "MIT"
+}

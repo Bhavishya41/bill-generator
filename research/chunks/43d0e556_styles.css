@@ -1,0 +1,126 @@
+.bills100-widget[data-v-43d0e556] {
+  font-family: "Courier New", monospace;
+  background: #888;
+  margin: 0;
+  padding: 0;
+}
+
+.bills100-widget .bill-container[data-v-43d0e556] {
+  display: flex;
+  padding: 20px;
+}
+
+.bills100-widget .topLogo[data-v-43d0e556] {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.bills100-widget .logo[data-v-43d0e556] {
+  width: 80px;
+}
+
+.bills100-widget .top[data-v-43d0e556] {
+  text-align: center;
+  font-size: 10px !important;
+  margin-bottom: 5px;
+}
+
+.bills100-widget .bill-content[data-v-43d0e556] {
+  width: 360px;
+  box-sizing: border-box;
+  background: transparent;
+  padding: 10px 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  height: auto;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bills100-widget .business-name[data-v-43d0e556] {
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.bills100-widget .address[data-v-43d0e556] {
+  text-align: center;
+  font-size: 11px;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.bills100-widget .divider[data-v-43d0e556] {
+  border-top: 1px dotted #000;
+  margin: 6px 0;
+}
+
+.bills100-widget .items[data-v-43d0e556] {
+  margin: 8px 0;
+}
+
+.bills100-widget .taxitem[data-v-43d0e556] {
+  font-size: 10px;
+}
+
+.bills100-widget .items .item[data-v-43d0e556], .bills100-widget .summary .item[data-v-43d0e556], .bills100-widget .total-section[data-v-43d0e556] {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin: 2px 0;
+}
+
+.bills100-widget .item.header[data-v-43d0e556] {
+  font-weight: bold;
+  border-bottom: 1px solid #000;
+  padding-bottom: 2px;
+  margin-bottom: 3px;
+}
+
+.bills100-widget .summary[data-v-43d0e556] {
+  margin: 8px 0;
+}
+
+.bills100-widget .total-section[data-v-43d0e556] {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.bills100-widget .paid[data-v-43d0e556] {
+  font-size: 11px;
+  margin: 6px 0;
+}
+
+.bills100-widget .meta[data-v-43d0e556] {
+  font-size: 10px;
+  margin: 6px 0;
+  line-height: 1.2;
+}
+
+.bills100-widget .thankyou[data-v-43d0e556] {
+  text-align: center;
+  margin: 8px 0 10px 0;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.bills100-widget .restaurant-bill3-crumpled-bg[data-v-43d0e556] {
+  background: url(../img/img.png) !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+/* Print-specific styles for full page background.
+   Do not set .bill-content max-height here — scoped [data-v-*] beats injected
+   #dynamic-page-style and caused unlimited height + extra blank print page. */
+@media print {
+.bills100-widget .restaurant-bill3-crumpled-bg[data-v-43d0e556] {
+    background: url(../img/img.png) !important;
+    background-blend-mode: multiply !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}

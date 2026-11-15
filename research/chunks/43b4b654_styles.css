@@ -1,0 +1,94 @@
+.bills100-widget .newbody[data-v-43b4b654] {
+  height: auto;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9.5px;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+  font-stretch: extra-condensed;
+}
+
+.bills100-widget .logo1[data-v-43b4b654] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0px;
+  width: 110px;
+  height: 110px;
+}
+
+.bills100-widget .top[data-v-43b4b654] {
+  text-align: center;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.bills100-widget .topLogo[data-v-43b4b654] {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.bills100-widget .logo[data-v-43b4b654] {
+  width: 80px;
+}
+
+.bills100-widget .table-element[data-v-43b4b654] {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.bills100-widget .table1[data-v-43b4b654] {
+  margin-bottom: 10px;
+}
+
+.bills100-widget .bottom[data-v-43b4b654] {
+  margin-top: 0px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.bills100-widget table[data-v-43b4b654] {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bills100-widget table tr td[data-v-43b4b654] {
+  padding: 0;
+}
+
+.bills100-widget table tr td[data-v-43b4b654]:last-child {
+  text-align: right;
+}
+
+.bills100-widget .restaurant-bill-background[data-v-43b4b654] {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  width: 400px;
+  margin-top: 0px;
+  position: relative;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.bills100-widget .restaurant-bill-crumpled-bg[data-v-43b4b654] {
+  background: url(../img/img.png) !important;
+  background-blend-mode: multiply !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+/* Print-specific styles for full page background.
+   Do not set .newbody height/max-height here — scoped [data-v-*] beats injected
+   #dynamic-page-style and breaks single-page thermal print (extra blank page). */
+@media print {
+.bills100-widget .restaurant-bill-crumpled-bg[data-v-43b4b654] {
+    background: url(../img/img.png) !important;
+    background-blend-mode: multiply !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
