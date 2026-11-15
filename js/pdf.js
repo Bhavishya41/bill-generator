@@ -73,11 +73,21 @@ window.BillPDF = (() => {
       const fileName = `${(state.downloadFileName || "restaurant-bill").trim()}.pdf`;
       pdf.save(fileName);
 
-      // Auto-increment table and invoice no like the original site
+      // Auto-randomize invoiceId, transactionId, and tableNo for the next bill
       state.invoiceId = Math.floor(1000 + 9000 * Math.random()).toString();
-      state.tableNo = Math.floor(10 + 90 * Math.random()).toString();
-      document.getElementById("invoiceId").value = state.invoiceId;
-      document.getElementById("tableNo").value = state.tableNo;
+      state.transId = "TXN" + Math.floor(10000000 + 90000000 * Math.random()).toString();
+      if (state.tableNo) {
+        state.tableNo = Math.floor(10 + 90 * Math.random()).toString();
+      }
+
+      const syncVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
+      };
+      syncVal("invoiceId", state.invoiceId);
+      syncVal("transId", state.transId);
+      syncVal("tableNo", state.tableNo);
+
       updateLivePreview();
 
       showToast("PDF downloaded successfully!");

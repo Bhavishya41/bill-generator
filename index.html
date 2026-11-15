@@ -49,7 +49,19 @@
   </header>
 
   <!-- Main Grid Workspace -->
-  <div class="container">
+  <div class="container form-active">
+
+    <!-- Mobile Segmented View Switcher (Visible on mobile screens) -->
+    <div class="mobile-view-tabs">
+      <button type="button" class="mobile-view-tab active" id="tab-btn-form" onclick="switchMobileView('form')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        Edit Form
+      </button>
+      <button type="button" class="mobile-view-tab" id="tab-btn-preview" onclick="switchMobileView('preview')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        Live Preview
+      </button>
+    </div>
 
     <!-- Left Side: Interactive Form -->
     <div class="form-panel">
@@ -179,6 +191,7 @@
 
       <!-- Order Details -->
       <div class="section-title">Order Details</div>
+      <div class="mobile-table-hint">👉 Swipe table horizontally to edit price & quantity</div>
       <div class="items-table-wrap">
         <table class="items-table">
           <thead>
@@ -252,6 +265,17 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- Mobile Floating Quick Action Bar -->
+  <div class="mobile-floating-bar">
+    <button type="button" class="btn-floating-view" onclick="toggleMobileFloatingView()">
+      <span id="floating-btn-icon">👁️</span>
+      <span id="floating-btn-text">View Live Receipt</span>
+    </button>
+    <button type="button" class="btn-floating-pdf" onclick="generatePDF()">
+      <span>⚡ Download PDF</span>
+    </button>
   </div>
 
   <!-- Modular Production Scripts -->

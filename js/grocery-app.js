@@ -173,6 +173,43 @@
     updateLivePreview();
   };
 
+  // Mobile Segmented View Controller
+  window.switchMobileView = (view) => {
+    const container = document.querySelector(".container");
+    if (!container) return;
+    const tabForm = document.getElementById("tab-btn-form");
+    const tabPreview = document.getElementById("tab-btn-preview");
+    const floatText = document.getElementById("floating-btn-text");
+    const floatIcon = document.getElementById("floating-btn-icon");
+
+    if (view === "preview") {
+      container.classList.remove("form-active");
+      container.classList.add("preview-active");
+      if (tabForm) tabForm.classList.remove("active");
+      if (tabPreview) tabPreview.classList.add("active");
+      if (floatText) floatText.innerText = "Edit Form";
+      if (floatIcon) floatIcon.innerText = "✏️";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      container.classList.remove("preview-active");
+      container.classList.add("form-active");
+      if (tabForm) tabForm.classList.add("active");
+      if (tabPreview) tabPreview.classList.remove("active");
+      if (floatText) floatText.innerText = "View Live Receipt";
+      if (floatIcon) floatIcon.innerText = "👁️";
+    }
+  };
+
+  window.toggleMobileFloatingView = () => {
+    const container = document.querySelector(".container");
+    if (!container) return;
+    if (container.classList.contains("preview-active")) {
+      window.switchMobileView("form");
+    } else {
+      window.switchMobileView("preview");
+    }
+  };
+
   window.handleLogoUpload = (event) => {
     const file = event.target.files[0];
     if (!file) return;
