@@ -23,8 +23,8 @@ window.GroceryTemplates = (() => {
     `).join("");
 
     return `
-      <div id="print-target" class="m1-wrapper">
-        <div class="m1-bill ${isCrambled ? 'crambled-bg' : ''}">
+      <div class="m1-wrapper">
+        <div id="print-target" class="m1-bill ${isCrambled ? 'crambled-bg' : ''}">
           ${data.logoUrl ? `
             <div class="m1-brand-logo">
               <img src="${data.logoUrl}" class="m1-logo-img" alt="logo" />
@@ -118,8 +118,8 @@ window.GroceryTemplates = (() => {
     `).join("");
 
     return `
-      <div id="print-target" class="m2-outer">
-        <section class="m2-sheet ${isCrambled ? 'crambled-bg' : ''}">
+      <div class="m2-outer">
+        <section id="print-target" class="m2-sheet ${isCrambled ? 'crambled-bg' : ''}">
           <div class="m2-brand">
             ${data.logoUrl ? `
               <img src="${data.logoUrl}" style="max-width: 90px; max-height: 45px; margin-bottom: 6px;" alt="logo" />
@@ -215,8 +215,8 @@ window.GroceryTemplates = (() => {
     `).join("");
 
     return `
-      <div id="print-target" class="dm-wrapper">
-        <div class="dm-roll ${isCrambled ? 'crambled-bg' : ''}">
+      <div class="dm-wrapper">
+        <div id="print-target" class="dm-roll ${isCrambled ? 'crambled-bg' : ''}">
           ${data.logoUrl ? `
             <div class="dm-logo-block">
               <img src="${data.logoUrl}" class="dm-logo-img" alt="logo" />

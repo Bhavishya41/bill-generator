@@ -19,11 +19,17 @@
 
 .m1-bill {
   width: 450px;
-  max-width: 100%;
   background: #ffffff;
   padding: 24px 20px;
   box-sizing: border-box;
   text-align: center;
+  margin: 0 auto;
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .m1-bill.crambled-bg {
@@ -159,9 +165,14 @@
   border-radius: 6px;
   padding: 20px;
   width: 450px;
-  max-width: 100%;
   box-sizing: border-box;
   text-align: center;
+  margin: 0 auto;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #111;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .m2-sheet.crambled-bg {

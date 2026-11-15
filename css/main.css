@@ -727,14 +727,14 @@ table.items-table td textarea {
 
 @media (max-width: 520px) {
   .preview-stage {
-    padding: 14px 4px;
-    justify-content: center;
+    padding: 14px 6px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   #receipt-preview {
-    max-width: 100%;
-  }
-  .t1-wrap, .t2-wrap, .m1-bill, .m2-sheet {
-    max-width: calc(100vw - 32px) !important;
+    margin: 0 auto;
+    max-width: none;
   }
 }
 
