@@ -294,6 +294,12 @@ window.GroceryTemplates = (() => {
             <span>Paid By (${data.paymentMethod}):</span>
             <span class="dm-row-val">${symbol} ${totals.grandTotal.toFixed(2)}</span>
           </p>
+          ${data.transId ? `
+            <p class="dm-row">
+              <span>Txn Ref:</span>
+              <span class="dm-row-val">${data.transId}</span>
+            </p>
+          ` : ''}
 
           <div class="dm-rule dm-rule-dash"></div>
 

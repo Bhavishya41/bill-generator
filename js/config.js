@@ -6,6 +6,7 @@
 window.BillConfig = (() => {
   const generateTableNo = () => Math.floor(10 + 90 * Math.random()).toString();
   const generateInvoiceId = () => Math.floor(1000 + 9000 * Math.random()).toString();
+  const generateTransId = () => "TXN" + Math.floor(10000000 + 90000000 * Math.random()).toString();
 
   const getCurrentTime = () => {
     const d = new Date();
@@ -50,6 +51,7 @@ window.BillConfig = (() => {
     cin: "29AABCU9603R1ZX",
     tableNo: generateTableNo(),
     invoiceId: generateInvoiceId(),
+    transId: generateTransId(),
     billDate: getTodayDate(),
     billTime: getCurrentTime(),
     customerName: "Rahul Sharma",
@@ -70,6 +72,7 @@ window.BillConfig = (() => {
   return {
     generateTableNo,
     generateInvoiceId,
+    generateTransId,
     getCurrentTime,
     getTodayDate,
     formatDateDisplay,

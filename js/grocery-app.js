@@ -231,6 +231,14 @@
     updateLivePreview();
   };
 
+  window.randomizeTransId = () => {
+    state.transId = generateTransId();
+    const el = document.getElementById("transId");
+    if (el) el.value = state.transId;
+    updateLivePreview();
+    showToast(`Generated: ${state.transId}`);
+  };
+
   // Reset / Clear Form
   window.clearForm = () => {
     state.martName = "";
@@ -256,6 +264,8 @@
     document.getElementById("fssaiNo").value = state.fssaiNo;
     document.getElementById("customerName").value = "";
     document.getElementById("invoiceId").value = state.invoiceId;
+    const transEl = document.getElementById("transId");
+    if (transEl) transEl.value = state.transId;
     document.getElementById("billDate").value = state.billDate;
     document.getElementById("billTime").value = state.billTime;
     document.getElementById("crambled").value = "normal";
@@ -322,6 +332,7 @@
     setVal("fssaiNo", state.fssaiNo);
     setVal("customerName", state.customerName);
     setVal("invoiceId", state.invoiceId);
+    setVal("transId", state.transId);
     setVal("billDate", state.billDate);
     setVal("billTime", state.billTime);
     setVal("taxRate", state.taxRate);

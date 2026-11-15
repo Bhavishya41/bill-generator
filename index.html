@@ -139,7 +139,7 @@
 
       <!-- Bill Details -->
       <div class="section-title">Bill Details</div>
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="form-group">
           <label for="tableNo">Table No</label>
           <input type="text" id="tableNo" placeholder="Auto-generated" oninput="updateField('tableNo', this.value)" />
@@ -148,6 +148,15 @@
           <label for="invoiceId">Invoice Number</label>
           <input type="text" id="invoiceId" placeholder="Auto-generated" oninput="updateField('invoiceId', this.value)" />
         </div>
+        <div class="form-group">
+          <label for="transId" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Transaction ID</span>
+            <a href="javascript:void(0)" onclick="randomizeTransId()" style="font-size: 0.75rem; color: var(--primary); text-decoration: none; font-weight: 600;">🔄 Re-roll</a>
+          </label>
+          <input type="text" id="transId" placeholder="e.g. TXN98210492" oninput="updateField('transId', this.value)" />
+        </div>
+      </div>
+      <div class="grid-2">
         <div class="form-group">
           <label for="billDate">Bill Date</label>
           <input type="date" id="billDate" onchange="updateField('billDate', this.value)" />

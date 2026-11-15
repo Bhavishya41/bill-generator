@@ -8,6 +8,7 @@
     DEFAULT_STATE,
     generateTableNo,
     generateInvoiceId,
+    generateTransId,
     getTodayDate,
     getCurrentTime
   } = window.BillConfig;
@@ -216,6 +217,14 @@
     updateLivePreview();
   };
 
+  window.randomizeTransId = () => {
+    state.transId = generateTransId();
+    const el = document.getElementById("transId");
+    if (el) el.value = state.transId;
+    updateLivePreview();
+    showToast(`Generated: ${state.transId}`);
+  };
+
   // Reset / Clear Form
   window.clearForm = () => {
     state.restaurantName = "";
@@ -224,6 +233,7 @@
     state.customerName = "";
     state.tableNo = generateTableNo();
     state.invoiceId = generateInvoiceId();
+    state.transId = generateTransId();
     state.billDate = getTodayDate();
     state.billTime = getCurrentTime();
     state.crambled = false;
@@ -238,6 +248,8 @@
     document.getElementById("customerName").value = "";
     document.getElementById("tableNo").value = state.tableNo;
     document.getElementById("invoiceId").value = state.invoiceId;
+    const transEl = document.getElementById("transId");
+    if (transEl) transEl.value = state.transId;
     document.getElementById("billDate").value = state.billDate;
     document.getElementById("billTime").value = state.billTime;
     document.getElementById("crambled").value = "normal";
@@ -308,6 +320,7 @@
     setVal("customerName", state.customerName);
     setVal("tableNo", state.tableNo);
     setVal("invoiceId", state.invoiceId);
+    setVal("transId", state.transId);
     setVal("billDate", state.billDate);
     setVal("billTime", state.billTime);
     setVal("taxRate", state.taxRate);

@@ -80,6 +80,7 @@ window.BillTemplates = (() => {
 
         <div class="t1-bottom" style="margin-top: 16px;">
           <p style="margin: 4px 0;">Paid By: ${data.paymentMethod}</p>
+          ${data.transId ? `<p style="margin: 4px 0; font-size: 8px;">Txn ID: ${data.transId}</p>` : ''}
           <p style="margin: 6px 0;">***THANK YOU***</p>
           <p style="margin: 4px 0;">HAVE A NICE DAY</p>
         </div>
@@ -175,6 +176,7 @@ window.BillTemplates = (() => {
           </div>
 
           <div class="t2-sample-text">
+            ${data.transId ? `Txn ID: ${data.transId}<br/>` : ''}
             **SAVE PAPER SAVE NATURE !!<br/>
             Time: ${data.billTime}
           </div>
@@ -249,6 +251,7 @@ window.BillTemplates = (() => {
         <p class="t3-meta">
           ${formattedDate} : ${data.billTime}<br/>
           Receipt No: ${data.invoiceId}<br/>
+          ${data.transId ? `Txn ID: ${data.transId}<br/>` : ''}
           Table No: ${data.tableNo}<br/>
           Customer : ${data.customerName || "Customer Name"}
         </p>
@@ -359,6 +362,7 @@ window.BillTemplates = (() => {
         <div class="t4-divider"></div>
 
         <p class="t4-paid">PAID BY: <span>${data.paymentMethod.toUpperCase()}</span></p>
+        ${data.transId ? `<p class="t4-tax-footnote" style="margin-top: 2px;">TXN REF: ${data.transId}</p>` : ''}
         <p class="t4-thankyou">THANKS FOR YOUR VISIT! HAPPY JOURNEY</p>
         <p class="t4-receipt-time">${data.billTime || "--:--"}</p>
       </div>
