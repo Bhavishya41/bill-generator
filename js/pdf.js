@@ -6,17 +6,19 @@ window.BillPDF = (() => {
   const generatePDF = async (state, validateForm, showToast, updateLivePreview) => {
     if (!validateForm()) return;
 
-    const target = document.getElementById("print-target") || document.querySelector(".m1-bill, .m2-sheet, .dm-roll, .t1-wrap, .t2-wrap, .t3-wrap, .t4-wrap");
+    const target = document.getElementById("print-target") || document.querySelector(".m1-bill, .m2-sheet, .dm-roll, .b1-slip, .b2-card, .b3-receipt, .t1-wrap, .t2-wrap, .t3-wrap, .t4-wrap");
     if (!target) return;
 
     // Grab the actual receipt card if target is an outer flex container
-    const receiptCard = target.querySelector(".m1-bill, .m2-sheet, .dm-roll, .t1-wrap, .t2-wrap, .t3-wrap, .t4-wrap") || target;
+    const receiptCard = target.querySelector(".m1-bill, .m2-sheet, .dm-roll, .b1-slip, .b2-card, .b3-receipt, .t1-wrap, .t2-wrap, .t3-wrap, .t4-wrap") || target;
 
     // Identify authentic canonical designed width
     let targetWidth = 400;
-    if (receiptCard.classList.contains("m1-bill") || receiptCard.classList.contains("m2-sheet")) {
+    if (receiptCard.classList.contains("m1-bill") || receiptCard.classList.contains("m2-sheet") || receiptCard.classList.contains("b3-receipt")) {
       targetWidth = 450;
-    } else if (receiptCard.classList.contains("dm-roll") || receiptCard.classList.contains("t4-wrap")) {
+    } else if (receiptCard.classList.contains("b2-card")) {
+      targetWidth = 420;
+    } else if (receiptCard.classList.contains("dm-roll") || receiptCard.classList.contains("b1-slip") || receiptCard.classList.contains("t4-wrap")) {
       targetWidth = 302;
     } else if (receiptCard.classList.contains("t3-wrap")) {
       targetWidth = 360;

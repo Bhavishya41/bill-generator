@@ -56,13 +56,15 @@ header {
 
   .nav-tabs {
     width: 100%;
+    flex-wrap: wrap;
   }
 
   .nav-tab {
-    flex: 1;
+    flex: 1 1 auto;
     justify-content: center;
     padding: 8px 10px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .header-actions {
@@ -473,6 +475,10 @@ textarea {
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-bottom: 20px;
+}
+
+.template-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 @media (max-width: 768px) {
